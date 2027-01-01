@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{% static 'admin.css' %}?v=70">
 </head><body>
 <header><a class="brand" href="{% url 'panel' %}"><b>V</b>yapaar<span>Ai</span></a>
-<nav><a href="#board">Dashboard</a><a href="#overview">Staff count</a><a href="#create">Create staff</a><a href="#staff">Staff list</a><a href="#work">Work record</a>
+<nav><a href="#board">Dashboard</a><a href="#overview">Staff count</a><a href="#create">Create staff</a><a href="#staff">Staff list</a><a href="#work">Work record</a><a href="{% url 'late_tickets' %}">Late tickets</a><a href="{% url 'download_csv' %}">Download CSV</a>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Log out</button></form></nav><span class="role">Admin</span></header>
 <main>
 {% for m in messages %}<p class="note {{ m.tags }}">{{ m }}</p>{% endfor %}

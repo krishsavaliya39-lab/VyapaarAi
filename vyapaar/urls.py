@@ -52,3 +52,7 @@ urlpatterns += [path("panel/delete/", delete.delete_tickets, name="delete_ticket
 
 from desk import box
 urlpatterns += [path("box-check/", box.box_check, name="box_check")]
+
+from desk import reports
+urlpatterns += [path("panel/csv/", reports.download_csv, name="download_csv"),
+                path("panel/late/", reports.late_tickets, name="late_tickets")]

@@ -1,0 +1,12 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late tickets</title><link rel="stylesheet" href="{% static 'admin.css' %}?v=70">
+<style>tr.late td{background:#fdecec}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #dbe4e3}</style>
+</head><body><main>
+<p><a class="btn outline" href="{% url 'panel' %}">Back to admin panel</a></p>
+<section class="box scroll"><h2>Late tickets: open for more than 24 hours ({{ tickets|length }})</h2>
+<table><tr><th>Ticket</th><th>Received</th><th>Waiting</th><th>Customer</th><th>Complaint</th></tr>
+{% for t in tickets %}<tr class="late"><td><a href="{% url 'ticket' t.pk %}">#{{ t.pk }}</a></td><td>{{ t.created_at|date:"d M Y, h:i A" }}</td>
+<td><b>{{ t.created_at|timesince }}</b></td><td>{{ t.name }}</td><td>{{ t.message|truncatechars:80 }}</td></tr>
+{% empty %}<tr><td colspan="5">No late tickets.</td></tr>{% endfor %}</table></section>
+</main></body></html>
