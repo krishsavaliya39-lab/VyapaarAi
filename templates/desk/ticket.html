@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block body %}
+<section class="narrow"><div class="panel who">
+<span class="avatar">{{ ticket.name|first|upper }}</span>
+<div><h1>{{ ticket.name }}</h1>
+<p>Ticket #{{ ticket.pk }}, {{ ticket.created_at|date:"d M Y, h:i A" }}<br><a href="mailto:{{ ticket.email }}">{{ ticket.email }}</a></p>
+<div class="meta"><i class="c-{{ ticket.category }}">{{ ticket.category }}</i><i class="p-{{ ticket.priority }}">{{ ticket.get_priority_display }} priority</i><i class="s-{{ ticket.status }}">{{ ticket.get_status_display }}</i><i class="m-{{ ticket.sentiment }}">{{ ticket.sentiment }}</i></div></div></div>
+<div class="panel">{{ ticket.safe_message|linebreaks }}</div>
+<div class="panel">{% include "desk/facts.html" with t=ticket %}</div>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button>Save changes</button></form>
+<form method="post" action="{% url 'send_reply' ticket.pk %}" class="panel">{% csrf_token %}<label for="draft">Suggested reply</label>
+<textarea id="draft" name="reply">{{ draft }}</textarea>
+<p id="guess" data-url="{% url 'predict' ticket.pk %}" aria-live="polite"></p><button>Save reply</button></form>
+<div class="panel"><h2>Reply record</h2>
+{% for r in ticket.replies.all %}<p><b>{{ r.sent_at|date:"d M Y, h:i A" }}</b><br>From: {{ r.sender }}<br>To: {{ r.recipient }}</p>{{ r.text|linebreaks }}
+{% empty %}<p>No reply recorded yet.</p>{% endfor %}</div>
+</section>
+<script>
+const box = document.getElementById("draft"), out = document.getElementById("guess");
+let timer;
+async function check() {
+  const body = new FormData(box.form);
+  const res = await fetch(out.dataset.url, {method: "POST", body});
+  if (!res.ok) { out.textContent = ""; return; }
+  const d = await res.json();
+  out.textContent = `Expected: ${d.score >= 60 ? "Happy" : d.score >= 40 ? "Unsure" : "Not happy"} (${d.score}%, ${d.source})`
+    + (d.tips.length ? ". Tip: " + d.tips.join(", ") : "");
+}
+box.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(check, 500); });
+check();
+</script>
+{% if not user.is_superuser %}<form method="post" action="/report/{{ ticket.pk }}/" class="narrow panel">{% csrf_token %}<button>Report to Admin</button></form>{% endif %}
+{% endblock %}

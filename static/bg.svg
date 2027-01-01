@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+<rect width="1440" height="900" fill="#12343b"/>
+<g fill="#1b4750"><path d="M60 620h60v-90h-60zM150 620h60v-150h-60zM240 620h60v-220h-60zM1140 620h60v-140h-60zM1230 620h60v-230h-60zM1320 620h60v-330h-60z"/></g>
+<path d="M60 470L180 400L270 330L390 270M1080 380L1170 300L1260 250L1370 150" fill="none" stroke="#f2a900" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1385 135l-8 48-34-34z M405 260l-45 3 18 35z" fill="#f2a900"/>
+<g id="shop"><path d="M60 700h260v200H60z" fill="#eef3f2"/><path d="M45 650h290l-15 60H60z" fill="#f2a900"/><path d="M95 650h40l-5 60H92zM175 650h40v60h-40zM255 650h40l8 60h-40z" fill="#fff"/><path d="M90 750h90v80H90z" fill="#7fb8bd"/><path d="M215 750h70v150h-70z" fill="#12343b"/></g>
+<use href="#shop" x="360" y="30"/><use href="#shop" x="720"/><use href="#shop" x="1080" y="30"/>
+<g fill="none" stroke="#2f6a73" stroke-width="4"><circle cx="420" cy="140" r="48"/><circle cx="1000" cy="110" r="34"/></g>
+<g fill="#f2a900" font-family="sans-serif" text-anchor="middle"><text x="420" y="162" font-size="62">&#8377;</text><text x="1000" y="126" font-size="44">&#8377;</text></g>
+</svg>

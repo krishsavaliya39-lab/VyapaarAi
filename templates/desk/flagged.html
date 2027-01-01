@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<h1>Flagged messages</h1>
+<p><a href="/panel/">Back to admin panel</a></p>
+{% for f in flags %}<div class="panel">
+<b>#{{ f.ticket.pk }} {{ f.ticket.name }}</b> ({{ f.ticket.email }})
+<p>{{ f.ticket.message }}</p>
+<p>Reason: {{ f.reason }} | Status: {{ f.state }}</p>
+<form method="post" action="/flag/{{ f.pk }}/valid/" style="display:inline">{% csrf_token %}<button {% if f.state == "valid" %}style="background:#2e8b57;color:#fff"{% endif %}>{% if f.state == "valid" %}&#10003; {% endif %}Valid</button></form>
+<form method="post" action="/flag/{{ f.pk }}/rejected/" style="display:inline">{% csrf_token %}<button {% if f.state == "rejected" %}style="background:#c93c3c;color:#fff"{% endif %}>{% if f.state == "rejected" %}&#10003; {% endif %}Reject</button></form>
+{% if f.ticket.replies.all %}{% for r in f.ticket.replies.all %}<p><b>Reply:</b> {{ r.text }}</p>{% endfor %}
+{% else %}<form method="post" action="/flagreply/{{ f.pk }}/">{% csrf_token %}
+<label>Suggested reply</label>
+<textarea name="reply" required>{{ f.draft }}</textarea>
+<button>Save reply</button></form>{% endif %}
+</div>{% empty %}<p>No flagged messages.</p>{% endfor %}
+{% endblock %}

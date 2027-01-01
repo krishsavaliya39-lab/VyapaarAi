@@ -1,0 +1,9 @@
+﻿Refund: Refund requests for damaged or defective products must be made within 7 days of delivery. The customer must share the order number and a photo. Approved refunds take 5 to 7 working days.
+
+Billing: If money is debited but the order is not placed, the customer must share the transaction ID. The amount is checked within 3 working days.
+
+Order: Delivery usually takes 4 to 6 working days. For a delayed order or parcel, ask for the order number and check the tracking status.
+
+Technical: For app crash, login or screen problems, ask for the device name and a screenshot. Suggest updating the app and trying again.
+
+General: Support is available Monday to Saturday, 10 am to 6 pm.

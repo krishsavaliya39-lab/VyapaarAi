@@ -1,0 +1,67 @@
+{% load static %}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VyapaarAi Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'admin.css' %}?v=70">
+</head><body>
+<header><a class="brand" href="{% url 'panel' %}"><b>V</b>yapaar<span>Ai</span></a>
+<nav><a href="#board">Dashboard</a><a href="#overview">Staff count</a><a href="#create">Create staff</a><a href="#staff">Staff list</a><a href="#work">Work record</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Log out</button></form></nav><span class="role">Admin</span></header>
+<main>
+{% for m in messages %}<p class="note {{ m.tags }}">{{ m }}</p>{% endfor %}
+<section id="board"><h2>Dashboard</h2>
+<div class="cards">{% for label, number in board.cards %}<div class="box">{{ label }}<strong>{{ number }}</strong></div>{% endfor %}</div>
+<div class="cards"><div class="box center"><div class="donut" style="--p:{{ board.solved_pct }}"><span>{{ board.solved_pct }}%</span></div>Tickets solved</div>
+<div class="box center">{% if board.rated %}<div class="donut" style="--p:{{ board.happy_pct }}"><span>{{ board.happy_pct }}%</span></div>Customers happy. Not happy: {{ board.unhappy_pct }}% ({{ board.rated }} ratings){% else %}No customer ratings yet.{% endif %}</div>
+{% for title, rows in board.groups %}<div class="box"><h2>{{ title }}</h2>{% for name, n, p in rows %}<div>{{ name }}: {{ n }}<div class="bar"><i style="width:{{ p }}%"></i></div></div>{% empty %}No tickets yet.{% endfor %}</div>{% endfor %}</div>
+<div class="box scroll"><h2>Staff work</h2><table><tr><th>Staff</th><th>Worked on</th><th>Replies</th><th>Solved</th><th>Happy</th><th>Not happy</th></tr>
+{% for s, w in board.staff %}<tr><td><a class="sid" href="{% url 'staff_view' s.pk %}">{{ s.username }}</a> {{ s.first_name }}</td><td>{{ w.worked }} ({{ w.worked_pct }}%)</td><td>{{ w.replies }}</td><td>{{ w.solved }} ({{ w.solved_pct }}%)</td>
+<td>{% if w.rated %}{{ w.happy_pct }}%{% else %}-{% endif %}</td><td>{% if w.rated %}{{ w.unhappy_pct }}%{% else %}-{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No staff yet.</td></tr>{% endfor %}</table></div></section>
+
+<section id="overview" class="cards">{% for label, number in cards %}<div class="box">{{ label }}<strong>{{ number }}</strong></div>{% endfor %}</section>
+
+{% if new_login %}<section class="box login"><h2>Staff login details</h2>
+<pre id="details">Staff ID: {{ new_login.id }}
+Password: {{ new_login.password }}</pre>
+<p>This password is shown only once.</p><button type="button" id="copy">Copy</button></section>{% endif %}
+
+<section id="create" class="box"><h2>Create staff</h2>
+<form method="post" class="grid">{% csrf_token %}{% for f in form %}<label>{{ f.label }}{{ f }}{{ f.errors }}</label>{% endfor %}
+<button>Create staff ID</button><label class="show"><input type="checkbox" id="show"> Show password</label></form></section>
+
+{% if detail %}<section id="detail" class="box"><h2>Staff detail <span class="sid">{{ detail.username }}</span></h2>
+<dl><dt>Name</dt><dd>{{ detail.first_name|default:"-" }}</dd><dt>Mobile</dt><dd>{{ detail.staffprofile.phone|default:"-" }}</dd>
+<dt>Email</dt><dd>{{ detail.email|default:"-" }}</dd><dt>Status</dt><dd>{% if detail.is_active %}Active{% else %}Blocked{% endif %}</dd>
+<dt>Created</dt><dd>{{ detail.date_joined|date:"d M Y, h:i A" }}</dd><dt>Last login</dt><dd>{{ detail.last_login|date:"d M Y, h:i A"|default:"Not yet" }}</dd></dl>
+<details><summary class="btn">Change detail</summary>
+<form method="post" action="{% url 'toggle_staff' detail.pk %}" class="grid">{% csrf_token %}
+{% for f in edit_form %}<label>{{ f.label }}{{ f }}</label>{% endfor %}
+<button name="action" value="update">Save detail</button></form></details>
+<p><a class="btn outline" href="{% url 'panel' %}#staff">Close</a></p></section>{% endif %}
+
+<section id="staff" class="box scroll"><h2>Staff list</h2>
+<table><tr><th>Staff ID</th><th>Name</th><th>Mobile</th><th>Email</th><th>Status</th><th>Action</th></tr>
+{% for s in staff %}<tr><td><a class="sid" href="{% url 'staff_view' s.pk %}">{{ s.username }}</a></td><td>{{ s.first_name|default:"-" }}</td>
+<td>{{ s.staffprofile.phone|default:"-" }}</td><td>{{ s.email|default:"-" }}</td><td>{% if s.is_active %}Active{% else %}Blocked{% endif %}</td>
+<td><form method="post" action="{% url 'toggle_staff' s.pk %}">{% csrf_token %}
+<button name="action" value="toggle">{% if s.is_active %}Block{% else %}Allow{% endif %}</button>
+</form> <a class="btn" href="?detail={{ s.pk }}#detail">Show detail</a> <a class="btn" href="{% url 'staff_view' s.pk %}">Open account</a></td></tr>
+{% empty %}<tr><td colspan="6">No staff yet. Create the first one above.</td></tr>{% endfor %}</table></section>
+
+<section id="work" class="box scroll"><h2>Work record</h2><p><a class="btn outline" href="{% url 'panel' %}#work">Show all staff</a></p>
+<table><tr><th>Date and time</th><th>Staff</th><th>Customer and complaint</th><th>Action</th><th>Reply or change</th></tr>
+{% for l in logs %}<tr><td>{{ l.at|date:"d M Y, h:i A" }}</td><td>{{ l.user.username }}<br>{{ l.user.first_name }}</td>
+<td><b>#{{ l.ticket.pk }} {{ l.ticket.name }}</b><br>{{ l.ticket.message }}</td>
+<td>{{ l.action }}</td><td>{{ l.detail|linebreaksbr }}</td></tr>
+{% empty %}<tr><td colspan="5">No work recorded yet.</td></tr>{% endfor %}</table></section>
+</main>
+<script>
+const copy = document.getElementById("copy");
+if (copy) copy.onclick = () => navigator.clipboard.writeText(document.getElementById("details").textContent)
+  .then(() => copy.textContent = "Copied");
+const show = document.getElementById("show");
+show.onchange = () => document.getElementById("id_password").type = show.checked ? "text" : "password";
+</script>
+<link rel="stylesheet" href="/static/fx.css?v=10"><script src="/static/fx.js?v=10"></script><style id="menufix">body{margin:0!important;padding-top:0!important}header{position:sticky!important;top:0!important;z-index:50}html{scroll-padding-top:7rem}main section{scroll-margin-top:1rem}</style></body></html>

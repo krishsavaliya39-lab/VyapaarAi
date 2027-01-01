@@ -1,0 +1,45 @@
+﻿message,category
+I want my money back,Refund
+The product arrived broken please refund,Refund
+Please return my payment for this damaged item,Refund
+I received a defective product and want a refund,Refund
+Cancel my purchase and give the money back,Refund
+Money was deducted twice from my account,Billing
+My payment failed but amount was debited,Billing
+The invoice shows the wrong amount,Billing
+I was charged extra on my bill,Billing
+Please send me the GST invoice,Billing
+Where is my order,Order
+My parcel has not been delivered yet,Order
+I want to change my delivery address,Order
+The order status is not updating,Order
+My package is delayed by a week,Order
+The app keeps crashing,Technical
+I cannot log in to my account,Technical
+The website is not loading,Technical
+OTP is not coming on my phone,Technical
+Password reset link does not work,Technical
+What are your working hours,General
+Do you have a store in Ahmedabad,General
+Can you share your return policy,General
+How can I contact your team,General
+Do you offer discounts for students,General
+The app closes suddenly,Technical
+Screen is blank after I sign in,Technical
+Cart page is not opening,Technical
+App hangs on payment screen,Technical
+Is your shop open on weekends,General
+What time do you close,General
+Are you available on holidays,General
+paisa kat gaya order nahi hua,Billing
+amount gone from bank no order placed,Billing
+mera order kab aayega,Order
+when wil i get my parcel,Order
+Very good,General
+Verry good,General
+Nice product,General
+Good job,General
+This is damage product,Refund
+I got a damaged product,Refund
+Product is damaged,Refund
+Damage item received,Refund

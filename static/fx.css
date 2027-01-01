@@ -1,0 +1,22 @@
+.fx-i{display:inline-block;margin-right:.4em}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{50%{transform:scale(1.2)}}
+.panel,.stub,.card,.box{animation:up .5s ease backwards}
+.stub:nth-of-type(2n),.card:nth-child(2n){animation-delay:.1s}
+.stub,.card,button{transition:transform .2s,box-shadow .2s}
+.stub:hover,.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(18,52,59,.15)}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.96)}
+.note{animation:up .4s ease backwards}
+.shop-card i{animation:pop 2s ease-in-out infinite}
+h1:hover .fx-i,button:hover .fx-i,nav a:hover .fx-i{animation:pop .4s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+form[action*="logout"] button{background:#d64545!important;color:#fff!important;border:0!important;border-radius:8px;padding:.55rem 1.1rem!important;font-weight:700}
+form[action*="logout"] button:hover{background:#b83232!important}
+
+form[action*="logout"] button,form[action*="logout"] button:hover{background:none!important;border:0!important;box-shadow:none!important;color:#ff6b6b!important;padding:.6rem .8rem!important}
+form[action*="logout"] button:hover{text-decoration:underline}
+
+html:has(body.auth){background:#07161b!important}
+body.auth{background:transparent!important}
+body.auth::before,body.auth::after{content:none!important}

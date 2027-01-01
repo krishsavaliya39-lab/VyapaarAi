@@ -1,0 +1,24 @@
+﻿message,sentiment
+This is the worst service ever,Negative
+I am very angry about this delay,Negative
+The product arrived broken,Negative
+My payment failed and nobody is helping,Negative
+I am disappointed with the quality,Negative
+The app keeps crashing and it is frustrating,Negative
+Where is my order,Neutral
+I want to change my address,Neutral
+What are your working hours,Neutral
+Please send me the invoice,Neutral
+How can I contact your team,Neutral
+Can you share the return policy,Neutral
+Thank you for the quick delivery,Positive
+I love the product quality,Positive
+Great service and very helpful staff,Positive
+I am happy with my purchase,Positive
+The issue was solved fast thank you,Positive
+Excellent experience will buy again,Positive
+Very good,Positive
+Verry good,Positive
+Nice product,Positive
+Good job,Positive
+Awesome,Positive

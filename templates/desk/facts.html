@@ -1,0 +1,5 @@
+{% if t.detail %}<dl class="facts">
+<dt>Mobile</dt><dd>{{ t.detail.phone }}</dd><dt>Product</dt><dd>{{ t.detail.product }}</dd>
+<dt>Order no.</dt><dd>{{ t.detail.order_number|default:"-" }}</dd>
+<dt>Bought on</dt><dd>{{ t.detail.purchase_date|date:"d M Y"|default:"-" }}</dd>
+<dt>Wants</dt><dd>{{ t.detail.wants }}</dd></dl>{% endif %}

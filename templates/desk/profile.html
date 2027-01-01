@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<section class="narrow">
+<div class="panel who"><span class="avatar">{{ user.first_name|default:user.username|first|upper }}</span>
+<div><h1>{{ user.first_name|default:user.username }}</h1>{% if user.is_superuser %}<p>Admin ID: <b class="sid">VA{{ user.pk|stringformat:"03d" }}</b><br>Login username: {{ user.username }}</p>{% else %}<p>Staff ID: <b class="sid">{{ user.username }}</b></p>{% endif %}</div></div>
+<div class="panel"><dl>
+<dt>Mobile</dt><dd>{{ info.phone|default:"-" }}</dd>
+<dt>Email</dt><dd>{{ user.email|default:"-" }}</dd>
+<dt>Joined</dt><dd>{{ user.date_joined|date:"d M Y" }}</dd>
+<dt>Last login</dt><dd>{{ user.last_login|date:"d M Y, h:i A" }}</dd></dl>
+<p>To change these details, ask your admin.</p></div>
+<div class="cards counts"><div class="card"><b>{{ replies }}</b>Replies saved</div><div class="card"><b>{{ updates }}</b>Ticket updates</div></div>
+</section>
+{% endblock %}

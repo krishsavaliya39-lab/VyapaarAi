@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<style>.facts{display:grid;grid-template-columns:8rem 1fr;gap:.4rem}.facts dt{font-weight:700}.facts dd{margin:0;overflow-wrap:anywhere}</style>
+<section class="narrow">
+{% if done %}<h1>Complaint submitted</h1><p>Please note your ticket number to track it.</p>
+<div class="panel"><h2>Ticket #{{ done.pk }}</h2>
+<dl class="facts"><dt>Date</dt><dd>{{ done.created_at|date:"d M Y, h:i A" }}</dd><dt>Name</dt><dd>{{ done.name }}</dd><dt>Email</dt><dd>{{ done.email }}</dd></dl>
+{% include "desk/facts.html" with t=done %}<p><b>Complaint:</b></p>{{ done.message|linebreaks }}
+<p><a href="/track/">Track ticket</a> | <a href="/">New complaint</a></p></div>
+{% else %}<h1>Tell us what happened</h1><p>Please use polite language.</p>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button>Submit complaint</button></form>{% endif %}
+</section>{% endblock %}

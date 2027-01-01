@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>{% if status == "open" %}Open tickets{% elif status == "progress" %}In progress{% elif status == "resolved" %}Resolved tickets{% else %}My work{% endif %}</h1>
+{% if not status %}
+<div class="cards"><div class="card"><b>{{ me.total }}</b>Total tickets</div><div class="card"><b>{{ me.worked }}</b>I worked on</div>
+<div class="card"><b>{{ me.solved }}</b>I solved</div><div class="card"><b>{{ me.replies }}</b>My replies</div></div>
+<div class="rings">
+<div class="box"><div class="donut" style="--p:{{ me.worked_pct }}"><span>{{ me.worked_pct }}%</span></div>Share of all tickets I worked on</div>
+<div class="box"><div class="donut" style="--p:{{ me.solved_pct }}"><span>{{ me.solved_pct }}%</span></div>Of those, solved</div>
+<div class="box">{% if me.rated %}<div class="donut" style="--p:{{ me.happy_pct }}"><span>{{ me.happy_pct }}%</span></div>Customers happy. Not happy: {{ me.unhappy_pct }}% ({{ me.rated }} ratings){% else %}{% if guess %}<div class="donut" style="--p:{{ guess.score }}"><span>{{ guess.score }}%</span></div>Expected happy (estimate from {{ guess.count }} replies). No real ratings yet.{% else %}Save a reply to see the expected rating.{% endif %}{% endif %}</div>
+</div>
+<h2>Tickets to work on</h2>{% endif %}
+{% for t in tickets %}
+{% if not t.replies.all %}{% if t.sentiment != "Positive" %}{% if not t.flag or t.flag.state == "valid" %}<a class="stub {{ t.priority }}" href="{% url 'ticket' t.pk %}"><span class="num">#{{ t.pk }}</span>
+<span class="text"><strong>{{ t.name }}</strong><span>{{ t.safe_message|truncatechars:90 }}</span></span>
+<span class="meta"><i class="c-{{ t.category }}">{{ t.category }}</i><i class="p-{{ t.priority }}">{{ t.get_priority_display }} priority</i><i class="s-{{ t.status }}">{{ t.get_status_display }}</i><i class="m-{{ t.sentiment }}">{{ t.sentiment }}</i></span></a>{% endif %}{% endif %}{% endif %}
+{% empty %}<p>No tickets here.</p>{% endfor %}
+{% endblock %}

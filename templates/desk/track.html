@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<section class="narrow"><h1>Track your ticket</h1>
+<form method="post" class="panel">{% csrf_token %}<label>Ticket number<input name="number" required></label>
+<label>Your email<input name="email" type="email" required></label><p><button name="find">Show ticket</button></p></form>
+{% if ticket %}<div class="panel"><h2>Ticket #{{ ticket.pk }}: {{ ticket.get_status_display }}</h2>{{ ticket.message|linebreaks }}
+{% for r in ticket.replies.all %}<hr><b>Reply, {{ r.sent_at|date:"d M Y, h:i A" }}</b>{{ r.text|linebreaks }}{% empty %}<p>No reply yet.</p>{% endfor %}
+{% if rating %}<p><b>Thank you for your rating.</b></p>{% elif ticket.replies.all %}
+<form method="post">{% csrf_token %}<p>Are you happy with this answer?</p>
+<button name="happy" value="yes">Happy</button> <button name="happy" value="no">Not happy</button></form>{% endif %}</div>{% endif %}
+</section>{% endblock %}

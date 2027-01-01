@@ -1,0 +1,314 @@
+{% load static %}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VyapaarAi</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'style.css' %}?v=40">
+<link rel="stylesheet" href="{% static 'login_fx.css?v=9' %}?v=30">
+</head><body class="auth">
+<div class="ambient-glow" aria-hidden="true"></div>
+<svg id="sceneSvg" class="scene-svg" viewBox="0 0 1472 694" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a2026" />
+          <stop offset="65%" stop-color="#0b242b" />
+          <stop offset="100%" stop-color="#061419" />
+        </linearGradient>
+
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.06" />
+          <stop offset="42%" stop-color="#ffd166" stop-opacity="0.22" />
+          <stop offset="72%" stop-color="#ffe699" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#ffd166" stop-opacity="0.05" />
+        </linearGradient>
+
+        <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.04" />
+        </linearGradient>
+
+        <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#ffd166" stop-opacity="0.05" />
+        </linearGradient>
+
+        <linearGradient id="panelBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#164e63" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#082028" stop-opacity="0.28" />
+        </linearGradient>
+
+        <radialGradient id="sphereGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+        </radialGradient>
+
+        <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="rgba(255,209,102,0.5)" />
+        </marker>
+      </defs>
+
+      <!-- Base solid dark teal background -->
+      <rect x="0" y="0" width="1472" height="694" fill="url(#bgGrad)" />
+
+      <!-- User Uploaded Background Image Slot (Hidden by default) -->
+      <image id="customBg" x="0" y="0" width="1472" height="694" preserveAspectRatio="xMidYMid slice" style="display:none" />
+
+      <!-- =====================================================
+           DEFAULT VECTOR ARTWORK LAYER (Vyapaar Ai Recreation)
+      ====================================================== -->
+      <g id="vectorMockup">
+        <!-- Subtle Perspective Floor Grid (y=460 to 694) -->
+        <g stroke="rgba(34,211,238,0.09)" stroke-width="1" fill="none">
+          <!-- Horizontal lines -->
+          <line x1="0" y1="468" x2="1472" y2="468" />
+          <line x1="0" y1="504" x2="1472" y2="504" />
+          <line x1="0" y1="548" x2="1472" y2="548" />
+          <line x1="0" y1="600" x2="1472" y2="600" />
+          <line x1="0" y1="660" x2="1472" y2="660" />
+          <!-- Perspective rays -->
+          <line x1="736" y1="360" x2="-120" y2="694" />
+          <line x1="736" y1="360" x2="120" y2="694" />
+          <line x1="736" y1="360" x2="340" y2="694" />
+          <line x1="736" y1="360" x2="545" y2="694" />
+          <line x1="736" y1="360" x2="736" y2="694" />
+          <line x1="736" y1="360" x2="927" y2="694" />
+          <line x1="736" y1="360" x2="1132" y2="694" />
+          <line x1="736" y1="360" x2="1352" y2="694" />
+          <line x1="736" y1="360" x2="1592" y2="694" />
+        </g>
+
+        <!-- Dim Background Bar Charts (Left & Right) -->
+        <g>
+          <rect x="68" y="310" width="28" height="100" rx="4" fill="url(#barCyan)" />
+          <rect x="112" y="255" width="28" height="155" rx="4" fill="url(#barCyan)" />
+          <rect x="156" y="275" width="28" height="135" rx="4" fill="url(#barCyan)" />
+
+          <rect x="1290" y="250" width="32" height="185" rx="4" fill="url(#barCyan)" />
+          <rect x="1338" y="205" width="32" height="230" rx="4" fill="url(#barCyan)" />
+          <rect x="1386" y="145" width="32" height="290" rx="4" fill="url(#barCyan)" />
+        </g>
+
+        <!-- Top-Left AI Brain Sphere Wireframe centered at (126,104) -->
+        <g>
+          <circle cx="126" cy="104" r="95" fill="url(#sphereGlow)" />
+          <circle cx="126" cy="104" r="58" fill="none" stroke="rgba(103,232,249,0.28)" stroke-width="1.2" />
+          <ellipse cx="126" cy="104" rx="58" ry="22" fill="none" stroke="rgba(103,232,249,0.22)" stroke-width="1" />
+          <ellipse cx="126" cy="104" rx="22" ry="58" fill="none" stroke="rgba(103,232,249,0.22)" stroke-width="1" />
+          <!-- Mesh spokes connecting AI nodes -->
+          <g stroke="rgba(103,232,249,0.24)" stroke-width="1">
+            <line x1="126" y1="104" x2="92" y2="48" />
+            <line x1="126" y1="104" x2="156" y2="48" />
+            <line x1="126" y1="104" x2="188" y2="104" />
+            <line x1="126" y1="104" x2="56" y2="104" />
+            <line x1="126" y1="104" x2="90" y2="156" />
+            <line x1="126" y1="104" x2="156" y2="156" />
+            <line x1="92" y1="48" x2="156" y2="48" />
+            <line x1="56" y1="104" x2="92" y2="48" />
+            <line x1="156" y1="48" x2="188" y2="104" />
+            <line x1="90" y1="156" x2="156" y2="156" />
+          </g>
+          <rect x="108" y="88" width="36" height="32" rx="6" fill="rgba(10,32,38,0.8)" stroke="rgba(103,232,249,0.45)" stroke-width="1.2" />
+          <text x="126" y="110" text-anchor="middle" fill="#a5f3fc" font-size="16" font-weight="700" letter-spacing="1">AI</text>
+        </g>
+
+        <!-- Top-Right AI Chip Box around (1032,148) & Network -->
+        <g>
+          <!-- Chip pins -->
+          <g stroke="rgba(103,232,249,0.35)" stroke-width="2" stroke-linecap="round">
+            <line x1="1018" y1="116" x2="1018" y2="124" /><line x1="1032" y1="116" x2="1032" y2="124" /><line x1="1046" y1="116" x2="1046" y2="124" />
+            <line x1="1018" y1="172" x2="1018" y2="180" /><line x1="1032" y1="172" x2="1032" y2="180" /><line x1="1046" y1="172" x2="1046" y2="180" />
+            <line x1="1000" y1="134" x2="1008" y2="134" /><line x1="1000" y1="148" x2="1008" y2="148" /><line x1="1000" y1="162" x2="1008" y2="162" />
+            <line x1="1056" y1="134" x2="1064" y2="134" /><line x1="1056" y1="148" x2="1064" y2="148" /><line x1="1056" y1="162" x2="1064" y2="162" />
+          </g>
+          <rect x="1008" y="124" width="48" height="48" rx="8" fill="rgba(10,32,38,0.85)" stroke="rgba(103,232,249,0.45)" stroke-width="1.4" />
+          <text x="1032" y="153" text-anchor="middle" fill="#a5f3fc" font-size="14" font-weight="700" letter-spacing="1">AI</text>
+          <!-- Base cyan network path -->
+          <path d="M1076 146L1160 165L1200 90L1248 128L1326 78" fill="none" stroke="rgba(34,211,238,0.28)" stroke-width="1.8" />
+          <line x1="1248" y1="128" x2="1348" y2="206" stroke="rgba(34,211,238,0.16)" stroke-width="1.2" stroke-dasharray="4 4" />
+        </g>
+
+        <!-- Dim Base Sweeping Golden Energy Ribbon -->
+        <path d="M0 390C130 490 260 515 420 420S680 340 860 285S1160 220 1472 100" fill="none" stroke="url(#ribbonGrad)" stroke-width="28" stroke-linecap="round" />
+        <path d="M0 390C130 490 260 515 420 420S680 340 860 285S1160 220 1472 100" fill="none" stroke="rgba(255,209,102,0.22)" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Dim Base Golden Upward Arrows -->
+        <path d="M82 252L144 202L192 214L256 138L322 138L405 52" fill="none" stroke="rgba(255,209,102,0.34)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGold)" />
+        <path d="M976 292L1110 202L1196 218L1272 166L1382 52" fill="none" stroke="rgba(255,209,102,0.34)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGold)" />
+
+        <!-- Holographic Analytics Panels -->
+        <!-- Left Panel around M226 420...394 334 -->
+        <g>
+          <rect x="200" y="308" width="218" height="136" rx="12" fill="url(#panelBg)" stroke="rgba(103,232,249,0.28)" stroke-width="1.2" />
+          <line x1="216" y1="326" x2="270" y2="326" stroke="rgba(165,243,252,0.4)" stroke-width="3" stroke-linecap="round" />
+          <rect x="228" y="392" width="14" height="32" rx="2" fill="url(#barGold)" />
+          <rect x="262" y="376" width="14" height="48" rx="2" fill="url(#barCyan)" />
+          <rect x="296" y="384" width="14" height="40" rx="2" fill="url(#barGold)" />
+          <rect x="330" y="356" width="14" height="68" rx="2" fill="url(#barCyan)" />
+          <rect x="364" y="344" width="14" height="80" rx="2" fill="url(#barGold)" />
+          <path d="M226 420L264 394L298 404L334 374L360 384L394 334" fill="none" stroke="rgba(255,209,102,0.3)" stroke-width="2" />
+        </g>
+
+        <!-- Center Floating Chart Panel around M818 268...894 222 -->
+        <g>
+          <rect x="786" y="196" width="134" height="94" rx="10" fill="url(#panelBg)" stroke="rgba(103,232,249,0.26)" stroke-width="1.2" />
+          <circle cx="808" cy="218" r="10" fill="none" stroke="rgba(34,211,238,0.4)" stroke-width="3" stroke-dasharray="42 25" />
+          <rect x="826" y="213" width="44" height="4" rx="2" fill="rgba(165,243,252,0.3)" />
+          <rect x="826" y="221" width="28" height="3" rx="1.5" fill="rgba(255,209,102,0.28)" />
+          <path d="M818 268L848 246L866 252L894 222" fill="none" stroke="rgba(34,211,238,0.35)" stroke-width="2" />
+        </g>
+
+        <!-- Right Panel around M1162 414...1256 340 -->
+        <g>
+          <rect x="1096" y="312" width="184" height="124" rx="12" fill="url(#panelBg)" stroke="rgba(103,232,249,0.28)" stroke-width="1.2" />
+          <circle cx="1128" cy="350" r="18" fill="none" stroke="rgba(34,211,238,0.35)" stroke-width="6" stroke-dasharray="72 45" />
+          <rect x="1162" y="378" width="12" height="40" rx="2" fill="url(#barGold)" />
+          <rect x="1186" y="362" width="12" height="56" rx="2" fill="url(#barCyan)" />
+          <rect x="1210" y="372" width="12" height="46" rx="2" fill="url(#barGold)" />
+          <rect x="1234" y="346" width="12" height="72" rx="2" fill="url(#barCyan)" />
+          <path d="M1162 414L1192 388L1218 398L1256 340" fill="none" stroke="rgba(255,209,102,0.3)" stroke-width="2" />
+        </g>
+
+        <!-- Faint Supply Chain Road Paths -->
+        <path d="M206 626Q340 660 470 595T662 474" fill="none" stroke="rgba(255,209,102,0.22)" stroke-width="2.5" />
+        <path d="M662 474Q715 516 765 510T868 494" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="2.2" />
+        <path d="M1254 624Q1110 615 990 562T868 494" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="2.2" />
+
+        <!-- Minimal Isometric Wireframe Shops & Warehouses -->
+        <!-- Left Shop near (206, 626) -->
+        <g transform="translate(154, 540)" stroke="rgba(255,209,102,0.35)" stroke-width="1.3" fill="rgba(13,38,46,0.55)">
+          <polygon points="52,18 96,42 52,66 8,42" />
+          <polygon points="8,42 52,66 52,102 8,78" />
+          <polygon points="52,66 96,42 96,78 52,102" />
+          <path d="M18,52 L52,70 L52,82 L18,64 Z" fill="rgba(255,209,102,0.12)" />
+        </g>
+
+        <!-- Center Hub Warehouse near (662, 474) -->
+        <g transform="translate(620, 420)" stroke="rgba(255,209,102,0.42)" stroke-width="1.3" fill="rgba(13,38,46,0.65)">
+          <polygon points="42,10 80,30 42,50 4,30" />
+          <polygon points="4,30 42,50 42,82 4,62" />
+          <polygon points="42,50 80,30 80,62 42,82" />
+        </g>
+
+        <!-- Center-Right Hub near (765, 510) -->
+        <g transform="translate(730, 464)" stroke="rgba(34,211,238,0.36)" stroke-width="1.2" fill="rgba(13,38,46,0.6)">
+          <polygon points="35,8 66,24 35,40 4,24" />
+          <polygon points="4,24 35,40 35,64 4,48" />
+          <polygon points="35,40 66,24 66,48 35,64" />
+        </g>
+
+        <!-- Right-Mid Warehouse near (868, 494) -->
+        <g transform="translate(830, 444)" stroke="rgba(34,211,238,0.4)" stroke-width="1.3" fill="rgba(13,38,46,0.62)">
+          <polygon points="38,8 72,26 38,44 4,26" />
+          <polygon points="4,26 38,44 38,72 4,54" />
+          <polygon points="38,44 72,26 72,54 38,72" />
+        </g>
+
+        <!-- Bottom-Right Shop near (1254, 624) -->
+        <g transform="translate(1204, 538)" stroke="rgba(34,211,238,0.36)" stroke-width="1.3" fill="rgba(13,38,46,0.55)">
+          <polygon points="50,18 94,42 50,66 6,42" />
+          <polygon points="6,42 50,66 50,102 6,78" />
+          <polygon points="50,66 94,42 94,78 50,102" />
+          <path d="M58,64 L84,50 L84,68 L58,82 Z" fill="rgba(34,211,238,0.14)" />
+        </g>
+      </g>
+
+      <!-- =====================================================
+           DEBUG GUIDE LAYER (Toggleable)
+      ====================================================== -->
+      <!-- =====================================================
+           EXACT .fx ANIMATION LAYER
+      ====================================================== -->
+      <g class="fx" aria-hidden="true">
+        <!-- Main Golden Flow Lines (Arrows, Wave & Charts) -->
+        <g class="flow flow-gold">
+          <!-- Left upward arrow -->
+          <path pathLength="100" d="M82 252L144 202L192 214L256 138L322 138L405 52" style="--d:3.2s; --dl:0s"/>
+          <!-- Right upward arrow -->
+          <path pathLength="100" d="M976 292L1110 202L1196 218L1272 166L1382 52" style="--d:3.6s; --dl:.4s"/>
+          <!-- Left holographic panel chart -->
+          <path pathLength="100" d="M226 420L264 394L298 404L334 374L360 384L394 334" style="--d:4s; --dl:1s"/>
+          <!-- Right holographic panel chart -->
+          <path pathLength="100" d="M1162 414L1192 388L1218 398L1256 340" style="--d:3.8s; --dl:1.5s"/>
+          <!-- Center-left supply chain road -->
+          <path pathLength="100" d="M206 626Q340 660 470 595T662 474" style="--d:4.2s; --dl:.2s"/>
+        </g>
+
+        <!-- Sweeping Center Golden Energy Ribbon -->
+        <g class="flow flow-ribbon">
+          <path pathLength="100" d="M0 390C130 490 260 515 420 420S680 340 860 285S1160 220 1472 100" style="--d:5.5s; --dl:0s"/>
+        </g>
+
+        <!-- Cyan Flow Lines (Right Network, Center Chart & Warehouse Roads) -->
+        <g class="flow flow-cyan">
+          <!-- Top-right AI network line -->
+          <path pathLength="100" d="M1076 146L1160 165L1200 90L1248 128L1326 78" style="--d:3.5s; --dl:.8s"/>
+          <!-- Center floating chart -->
+          <path pathLength="100" d="M818 268L848 246L866 252L894 222" style="--d:3.4s; --dl:1.2s"/>
+          <!-- Center bridge road -->
+          <path pathLength="100" d="M662 474Q715 516 765 510T868 494" style="--d:3s; --dl:.6s"/>
+          <!-- Bottom-right supply chain road -->
+          <path pathLength="100" d="M1254 624Q1110 615 990 562T868 494" style="--d:4.4s; --dl:.9s"/>
+        </g>
+
+        <!-- Blinking Golden Nodes -->
+        <g class="nodes nodes-gold">
+          <!-- Left arrow vertices -->
+          <circle cx="256" cy="138" r="8"/>
+          <circle cx="322" cy="138" r="8"/>
+          <!-- Right arrow vertices -->
+          <circle cx="1196" cy="218" r="8"/>
+          <circle cx="1272" cy="166" r="8"/>
+          <!-- Ambient sparkles & shop hubs -->
+          <circle cx="134" cy="396" r="5"/>
+          <circle cx="522" cy="314" r="6"/>
+          <circle cx="636" cy="360" r="6"/>
+          <circle cx="206" cy="626" r="9"/>
+          <circle cx="662" cy="474" r="10"/>
+        </g>
+
+        <!-- Blinking Cyan Nodes (AI Brain, Chip & Warehouses) -->
+        <g class="nodes nodes-cyan">
+          <!-- Top-left AI brain sphere -->
+          <circle cx="126" cy="104" r="15"/>
+          <circle cx="92" cy="48" r="6"/>
+          <circle cx="156" cy="48" r="6"/>
+          <circle cx="188" cy="104" r="6"/>
+          <circle cx="56" cy="104" r="6"/>
+          <circle cx="90" cy="156" r="6"/>
+          <circle cx="156" cy="156" r="6"/>
+          <!-- Right AI chip & network -->
+          <circle cx="1032" cy="148" r="13"/>
+          <circle cx="1160" cy="165" r="7"/>
+          <circle cx="1200" cy="90" r="7"/>
+          <circle cx="1248" cy="128" r="7"/>
+          <circle cx="1326" cy="78" r="7"/>
+          <circle cx="1348" cy="206" r="6"/>
+          <!-- Center & right warehouse hubs -->
+          <circle cx="765" cy="510" r="8"/>
+          <circle cx="868" cy="494" r="9"/>
+          <circle cx="1254" cy="624" r="9"/>
+        </g>
+      </g>
+    </svg>
+<div class="authbox">
+<div class="logoband"><a class="brand" href="{% url 'new_ticket' %}"><b class="v">V</b>yapaar<span>Ai</span></a></div>
+<div class="authbody">
+<h1>{% if admin_mode %}Admin login{% else %}Staff login{% endif %}</h1>
+{% for m in messages %}<p class="warn">{{ m }}</p>{% endfor %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Log in</button></form>
+{% if admin_mode %}<p><a href="{% url 'login' %}">Back to staff login</a></p>
+{% else %}<form method="post" action="{% url 'admin_code' %}" class="code">{% csrf_token %}
+<button type="button" id="adminbtn" aria-expanded="false">Admin</button>
+<span class="codebox" id="codebox">
+<input id="code" name="code" type="password" aria-label="Admin code" placeholder="4 digit code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+<button>Open</button></span></form>
+<script>
+const btn = document.getElementById("adminbtn");
+btn.addEventListener("click", () => {
+  const open = document.getElementById("codebox").classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  if (open) setTimeout(() => document.getElementById("code").focus(), 450);
+});
+</script>{% endif %}
+</div></div>
+<link rel="stylesheet" href="/static/fx.css?v=9"><script src="/static/fx.js?v=9"></script></body></html>

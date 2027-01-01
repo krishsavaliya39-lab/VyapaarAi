@@ -1,0 +1,89 @@
+{% load static %}<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VyapaarAi</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'style.css' %}?v=102">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap" rel="stylesheet"></head><body class="{% if user.is_staff and not user.is_superuser %}staff{% endif %}">
+<header><a class="brand" href="{% if user.is_superuser %}/panel/{% elif user.is_staff %}{% url 'dashboard' %}{% else %}{% url 'new_ticket' %}{% endif %}"><b class="v">V</b>yapaar<span>Ai</span></a>
+<nav>{% if user.is_staff and not user.is_superuser %}
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'dashboard' %}?status=open">Open tickets</a>
+<a href="{% url 'dashboard' %}?status=progress">In progress</a>
+<a href="{% url 'dashboard' %}?status=resolved">Resolved</a>
+<a href="{% url 'profile' %}">My profile</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form>
+{% else %}<a href="{% url 'track' %}">Track ticket</a><a href="{% url 'login' %}">Staff login</a>{% endif %}</nav></header>
+<main>{% if user.is_staff and not user.is_superuser %}<div class="topbar"><a class="userchip" href="{% url 'profile' %}">
+<span>{{ user.first_name|default:user.username|first|upper }}</span>{{ user.first_name|default:user.username }}</a></div>{% endif %}{% for m in messages %}<p class="note">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}{% if my_replies %}<h2>My replies</h2>
+{% for l in my_replies %}<div class="panel">
+<b>#{{ l.ticket.pk }} {{ l.ticket.name }}</b> ({{ l.at|date:"d M Y, h:i A" }})
+<p><b>Customer:</b> {{ l.ticket.safe_message }}</p>
+<p><b>My reply:</b><br>{{ l.detail|linebreaksbr }}</p>
+</div>{% endfor %}{% endif %}
+</main>
+<script id="reply-score">
+(async () => {
+  if (location.pathname !== '/dashboard/') return;
+  let card = [...document.querySelectorAll('main *')].reverse()
+    .find(e => e.textContent.includes('Expected happy'));
+  if (!card) return;
+  while (!card.parentElement.textContent.includes('Of those')) card = card.parentElement;
+  const d = await (await fetch('/my-score/')).json();
+  const box = (name, value, bg, color) =>
+    `<div style="flex:1;padding:1.5rem .5rem;border-radius:12px;text-align:center;background:${bg};color:${color}"><b style="display:block;font-size:2rem">${value}%</b>${name}</div>`;
+  card.innerHTML = `<div style="display:flex;gap:.75rem;width:100%">
+    ${box('Positive', d.positive, '#dcf3e4', '#14633a')}
+    ${box('Negative', d.negative, '#fde2e2', '#9b1c1c')}</div>
+    <p style="text-align:center">Predicted from ${d.count} replies (estimate)</p>`;
+})();
+</script>
+<script src="/static/ticketno.js"></script><script id="ai-draft">
+(() => {
+  const box = document.querySelector('textarea[name=reply], textarea#draft');
+  const id = location.pathname.match(/^\/ticket\/(\d+)\//);
+  if (!box || !id) return;
+  const style = document.createElement('style');
+  style.textContent = `
+    .ai-card{border:2px solid #f2a900;border-radius:14px;background:#fffaf0;padding:1rem;margin:.5rem 0 1rem}
+    .ai-card h3{margin:0;font-size:1.2rem}
+    .ai-steps{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0;padding:0;list-style:none}
+    .ai-steps li{background:#fff;border:1px solid #dbe4e3;border-radius:99px;padding:.2rem .8rem;font-size:.9rem}
+    .ai-card button{width:100%}
+    .ai-status{margin:.75rem 0 0;padding:.6rem .8rem;border-radius:8px;background:#dcf3e4;color:#14633a}
+    .ai-status.warn{background:#fff0c2;color:#7a4b00}
+    .ai-status:empty{display:none}
+    textarea[name=reply],textarea#draft{height:14rem}`;
+  document.head.appendChild(style);
+  const card = document.createElement('div');
+  card.className = 'ai-card';
+  card.innerHTML = '<h3>AI Reply Assistant</h3><ol class="ai-steps"><li>1. Get AI draft</li><li>2. Read and edit</li><li>3. Save reply</li></ol><button type="button">Get AI draft</button><p class="ai-status" role="status"></p>';
+  box.before(card);
+  const button = card.querySelector('button');
+  const status = card.querySelector('.ai-status');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    button.textContent = 'Writing your draft...';
+    status.textContent = '';
+    try {
+      const token = box.form.querySelector('[name=csrfmiddlewaretoken]').value;
+      const r = await fetch('/ai-draft/' + id[1] + '/', {method: 'POST', headers: {'X-CSRFToken': token}});
+      const d = await r.json();
+      const ai = d.source.startsWith('AI draft');
+      const rule = (d.source.split('Used: ')[1] || '').split(':')[0];
+      if (d.text) box.value = d.text;
+      status.className = ai ? 'ai-status' : 'ai-status warn';
+      status.textContent = !d.text ? 'No matching policy. Please write the reply yourself.'
+        : (ai ? 'Draft is ready below. ' : 'AI is not connected, so this is the policy text. ')
+          + 'Policy used: ' + rule + '. Check it before saving.';
+    } catch (e) {
+      status.className = 'ai-status warn';
+      status.textContent = 'Could not make a draft. Please try again.';
+    }
+    button.disabled = false;
+    button.textContent = 'Get AI draft';
+  });
+})();
+</script>
+<link rel="stylesheet" href="/static/fx.css?v=9"><script src="/static/fx.js?v=9"></script></body></html>

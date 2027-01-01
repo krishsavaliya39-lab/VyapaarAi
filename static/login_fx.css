@@ -1,0 +1,102 @@
+:root{--speed:1;--glow:1;--play-state:running}
+/* Ambient pulsing radial glow behind AI sphere & center hub */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 9% 15%, rgba(103, 232, 249, 0.18), transparent 18%),
+        radial-gradient(circle at 50% 62%, rgba(255, 209, 102, 0.14), transparent 28%);
+      animation: ambientPulse calc(5s / var(--speed, 1)) ease-in-out infinite alternate;
+      animation-play-state: var(--play-state, running);
+    }
+
+    /* Single unified SVG stage keeping background & .fx 100% aligned */
+    .scene-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+    }
+
+    /* =========================================
+       EXACT .fx ANIMATION LAYER
+    ========================================= */
+    .flow path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 14 86;
+      animation: run calc(var(--d, 3.5s) / var(--speed, 1)) linear var(--dl, 0s) infinite;
+      animation-play-state: var(--play-state, running);
+      will-change: stroke-dashoffset;
+    }
+
+    .flow-gold path {
+      stroke: #fff3c4;
+      stroke-width: 4.5;
+      filter:
+        drop-shadow(0 0 calc(8px * var(--glow, 1)) #ffd166)
+        drop-shadow(0 0 calc(16px * var(--glow, 1)) rgba(255, 196, 61, 0.65));
+    }
+
+    .flow-ribbon path {
+      stroke: #ffe699;
+      stroke-width: 6;
+      stroke-dasharray: 22 78;
+      opacity: 0.78;
+      filter: drop-shadow(0 0 calc(12px * var(--glow, 1)) #ffd166);
+    }
+
+    .flow-cyan path {
+      stroke: #cffafe;
+      stroke-width: 3.5;
+      filter:
+        drop-shadow(0 0 calc(8px * var(--glow, 1)) #22d3ee)
+        drop-shadow(0 0 calc(16px * var(--glow, 1)) rgba(34, 211, 238, 0.55));
+    }
+
+    /* Blinking glowing nodes */
+    .nodes circle {
+      opacity: 0.08;
+      animation: blink calc(2.2s / var(--speed, 1)) ease-in-out infinite alternate;
+      animation-play-state: var(--play-state, running);
+      will-change: opacity;
+    }
+
+    .nodes-gold circle {
+      fill: #ffe9a8;
+      filter: drop-shadow(0 0 calc(10px * var(--glow, 1)) #ffd166);
+    }
+
+    .nodes-cyan circle {
+      fill: #a5f3fc;
+      filter: drop-shadow(0 0 calc(10px * var(--glow, 1)) #22d3ee);
+    }
+
+    .nodes circle:nth-child(2n) { animation-delay: 0.6s; }
+    .nodes circle:nth-child(3n) { animation-delay: 1.2s; }
+    .nodes circle:nth-child(4n) { animation-delay: 1.8s; }
+
+    @keyframes run {
+      from { stroke-dashoffset: 100; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    @keyframes blink {
+      to { opacity: 0.92; }
+    }
+
+    @keyframes ambientPulse {
+      from { opacity: 0.5; }
+      to   { opacity: 1; }
+    }
+
+    
+.auth{position:relative;min-height:100vh;overflow:hidden;background:#0a2026}
+.auth::before,.auth::after,html:has(.auth)::after{content:none}
+.authbox{position:relative;z-index:3}
+@media(prefers-reduced-motion:reduce){.flow path,.nodes circle,.ambient-glow{animation:none}.flow path{display:none}}
