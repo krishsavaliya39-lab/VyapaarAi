@@ -20,3 +20,11 @@ form[action*="logout"] button:hover{text-decoration:underline}
 html:has(body.auth){background:#07161b!important}
 body.auth{background:transparent!important}
 body.auth::before,body.auth::after{content:none!important}
+
+.fx-i,.shop-card i{display:none!important}
+.boxform button{margin-top:1rem;width:100%}
+.boxresult{text-align:center;border-top:8px solid}
+.boxresult img{max-width:100%;max-height:20rem;border-radius:8px}
+.boxresult h2{margin:.75rem 0 0;font-size:1.8rem}
+.boxresult.good{border-top-color:#2e8b57}.boxresult.good h2{color:#2e8b57}
+.boxresult.bad{border-top-color:#c93c3c}.boxresult.bad h2{color:#c93c3c}

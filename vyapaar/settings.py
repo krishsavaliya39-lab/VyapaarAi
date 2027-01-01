@@ -171,3 +171,5 @@ SESSION_SAVE_EVERY_REQUEST = True         # darek click par samay fari sharu
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True    # browser bandh thay to logout
 LOGOUT_REDIRECT_URL = "login"
 MIDDLEWARE.append("desk.secure.NoStore")
+
+MIDDLEWARE.append("desk.photo.TicketPhoto")

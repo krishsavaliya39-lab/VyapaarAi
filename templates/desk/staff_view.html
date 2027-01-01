@@ -16,4 +16,4 @@
 <section class="box scroll"><h2>Work record</h2><table><tr><th>Date and time</th><th>Ticket</th><th>Action</th><th>Reply or change</th></tr>
 {% for l in logs %}<tr><td>{{ l.at|date:"d M Y, h:i A" }}</td><td>#{{ l.ticket_id }}</td><td>{{ l.action }}</td><td>{{ l.detail|linebreaksbr }}</td></tr>
 {% empty %}<tr><td colspan="4">No work recorded yet.</td></tr>{% endfor %}</table></section>
-</main><link rel="stylesheet" href="/static/fx.css?v=9"><script src="/static/fx.js?v=9"></script></body></html>
+</main><link rel="stylesheet" href="/static/fx.css?v=13"><script src="/static/fx.js?v=13"></script></body></html>

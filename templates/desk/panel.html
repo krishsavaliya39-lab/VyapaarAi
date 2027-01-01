@@ -12,9 +12,9 @@
 {% for m in messages %}<p class="note {{ m.tags }}">{{ m }}</p>{% endfor %}
 <section id="board"><h2>Dashboard</h2>
 <div class="cards">{% for label, number in board.cards %}<div class="box">{{ label }}<strong>{{ number }}</strong></div>{% endfor %}</div>
-<div class="cards"><div class="box center"><div class="donut" style="--p:{{ board.solved_pct }}"><span>{{ board.solved_pct }}%</span></div>Tickets solved</div>
-<div class="box center">{% if board.rated %}<div class="donut" style="--p:{{ board.happy_pct }}"><span>{{ board.happy_pct }}%</span></div>Customers happy. Not happy: {{ board.unhappy_pct }}% ({{ board.rated }} ratings){% else %}No customer ratings yet.{% endif %}</div>
-{% for title, rows in board.groups %}<div class="box"><h2>{{ title }}</h2>{% for name, n, p in rows %}<div>{{ name }}: {{ n }}<div class="bar"><i style="width:{{ p }}%"></i></div></div>{% empty %}No tickets yet.{% endfor %}</div>{% endfor %}</div>
+<div class="cards"><div class="box center"><div class="donut" data-p="{{ board.solved_pct }}"><span>{{ board.solved_pct }}%</span></div>Tickets solved</div>
+<div class="box center">{% if board.rated %}<div class="donut" data-p="{{ board.happy_pct }}"><span>{{ board.happy_pct }}%</span></div>Customers happy. Not happy: {{ board.unhappy_pct }}% ({{ board.rated }} ratings){% else %}No customer ratings yet.{% endif %}</div>
+{% for title, rows in board.groups %}<div class="box"><h2>{{ title }}</h2>{% for name, n, p in rows %}<div>{{ name }}: {{ n }}<div class="bar"><i data-w="{{ p }}"></i></div></div>{% empty %}No tickets yet.{% endfor %}</div>{% endfor %}</div>
 <div class="box scroll"><h2>Staff work</h2><table><tr><th>Staff</th><th>Worked on</th><th>Replies</th><th>Solved</th><th>Happy</th><th>Not happy</th></tr>
 {% for s, w in board.staff %}<tr><td><a class="sid" href="{% url 'staff_view' s.pk %}">{{ s.username }}</a> {{ s.first_name }}</td><td>{{ w.worked }} ({{ w.worked_pct }}%)</td><td>{{ w.replies }}</td><td>{{ w.solved }} ({{ w.solved_pct }}%)</td>
 <td>{% if w.rated %}{{ w.happy_pct }}%{% else %}-{% endif %}</td><td>{% if w.rated %}{{ w.unhappy_pct }}%{% else %}-{% endif %}</td></tr>
@@ -58,10 +58,12 @@ Password: {{ new_login.password }}</pre>
 {% empty %}<tr><td colspan="5">No work recorded yet.</td></tr>{% endfor %}</table></section>
 </main>
 <script>
+document.querySelectorAll("[data-p]").forEach(el => el.style.setProperty("--p", el.dataset.p));
+document.querySelectorAll("[data-w]").forEach(el => el.style.width = el.dataset.w + "%");
 const copy = document.getElementById("copy");
 if (copy) copy.onclick = () => navigator.clipboard.writeText(document.getElementById("details").textContent)
   .then(() => copy.textContent = "Copied");
 const show = document.getElementById("show");
 show.onchange = () => document.getElementById("id_password").type = show.checked ? "text" : "password";
 </script>
-<link rel="stylesheet" href="/static/fx.css?v=10"><script src="/static/fx.js?v=10"></script><style id="menufix">body{margin:0!important;padding-top:0!important}header{position:sticky!important;top:0!important;z-index:50}html{scroll-padding-top:7rem}main section{scroll-margin-top:1rem}</style></body></html>
+<link rel="stylesheet" href="/static/fx.css?v=13"><script src="/static/fx.js?v=13"></script><style id="menufix">body{margin:0!important;padding-top:0!important}header{position:sticky!important;top:0!important;z-index:50}html{scroll-padding-top:7rem}main section{scroll-margin-top:1rem}</style></body></html>

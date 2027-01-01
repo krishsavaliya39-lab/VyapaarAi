@@ -49,3 +49,6 @@ urlpatterns.insert(0, path("", intake, name="new_ticket"))
 
 from desk import delete
 urlpatterns += [path("panel/delete/", delete.delete_tickets, name="delete_tickets")]
+
+from desk import box
+urlpatterns += [path("box-check/", box.box_check, name="box_check")]

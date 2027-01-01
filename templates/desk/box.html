@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<section class="narrow"><h1>Damaged box check</h1>
+<form method="post" enctype="multipart/form-data" class="panel boxform">{% csrf_token %}
+<label for="photo">Box photo</label><input id="photo" type="file" name="photo" accept="image/*" required>
+<button>Check photo</button></form>
+{% if error %}<p class="panel">{{ error }}</p>{% endif %}
+{% if image %}<div class="panel boxresult {% if label == 'OK' %}good{% else %}bad{% endif %}">
+<img src="data:image/jpeg;base64,{{ image }}" alt="Uploaded box photo">
+<h2>{{ label }}</h2><p>{{ name }}<br>Model score {{ score }}. Please check the photo yourself.</p></div>{% endif %}
+</section>
+{% endblock %}

@@ -67,3 +67,17 @@ if (token && location.pathname.startsWith("/panel") && !location.pathname.starts
   });
 }
 
+
+const stubs = [...document.querySelectorAll("a.stub")];
+if (stubs.length > 1) {
+  const number = el => parseInt(el.querySelector(".num").textContent.replace(/\D/g, ""), 10);
+  const mark = document.createComment("tickets");
+  stubs[0].before(mark);
+  stubs.sort((a, b) => number(a) - number(b)).forEach(el => mark.before(el));
+}
+
+document.querySelectorAll("p, div").forEach(el => {
+  if (!/^\s*Reason:/.test(el.textContent)) return;
+  const msg = el.previousElementSibling;
+  if (msg) msg.style.cssText = "background:#fdecec;border-left:6px solid #c93c3c;border-radius:8px;padding:.8rem 1rem;font-size:1.15rem;font-weight:700;color:#7a1616";
+});

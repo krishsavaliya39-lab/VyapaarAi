@@ -5,3 +5,10 @@ __pycache__/
 .env
 preview.html
 ml/photos/
+
+ml/photos/
+ml/download/
+
+test_upload/
+
+uploads/
